@@ -1,5 +1,7 @@
 # Usage Guide
 
+English | [Русский](./usage-guide.rus.md)
+
 This document describes all available commands and options of the **git-file-shard** plugin.
 
 ## Table of Contents

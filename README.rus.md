@@ -127,7 +127,7 @@ uv tool install .
   git file-shard hash path/to/file.bin
   ```
 
-Смотрите [руководство по использованию](./doc/usage-guide.md) для всех команд и параметров.
+Смотрите [руководство по использованию](./doc/usage-guide.rus.md) для всех команд и параметров.
 
 ## Интеграция
 
@@ -137,7 +137,7 @@ uv tool install .
 *.cform file-shards=auto
 ```
 
-Смотрите [руководство по интеграции](./doc/integration-guide.md) для деталей.
+Смотрите [руководство по интеграции](./doc/integration-guide.rus.md) для деталей.
 
 ## Переменные окружения
 
@@ -147,8 +147,8 @@ uv tool install .
 
 ## Документация
 
-- [Руководство по использованию](./doc/usage-guide.md)
-- [Руководство по интеграции](./doc/integration-guide.md)
+- [Руководство по использованию](./doc/usage-guide.rus.md)
+- [Руководство по интеграции](./doc/integration-guide.rus.md)
 - [Модель ветвления](./doc/git-branching-model.rus.md)
 - [Стиль кодирования](./doc/python-coding-style.rus.md)
 - [Стиль фиксаций](./doc/git-commit-style.rus.md)

@@ -1,5 +1,7 @@
 # Integration Guide
 
+English | [Русский](./integration-guide.rus.md)
+
 This document describes how to install and integrate **Git File Shard** plugin into a Git repository.
 
 ## Table of Contents
@@ -137,7 +139,7 @@ chmod +x .git/hooks/pre-commit .git/hooks/post-checkout .git/hooks/post-merge
 ```mermaid
 flowchart TD
     commit["git commit"] --> precommit["pre-commit hook<br/>git file-shard scan"]
-    precommit --> scan1["Finds files > 50 MB<br/>with file-shards=auto"]
+    precommit --> scan1["Finds files > 50 Mb<br/>with file-shards=auto"]
     scan1 --> scan2["Splits into shards"]
     scan2 --> scan3["Adds originals to .gitignore"]
     scan3 --> result["Only shards are committed;<br/>original files remain in working tree"]
@@ -152,12 +154,12 @@ flowchart TD
 ## Git attributes configuration
 
 The plugin uses a custom `file-shards` attribute in `.gitattributes` to determine which files should be sharded.
-Only files that exceed the size threshold **and** have `file-shards=auto` will be processed.
+Only files that exceed the size threshold **and** have `file-shards=auto` attribute will be processed.
 
 ### Enabling sharding
 
 ```properties
-# Shard all `*.cform` files larger than 50 MB
+# Shard all `*.cform` files larger than 50 Mb
 *.cform file-shards=auto
 
 # Shard all `*.psb` files
@@ -231,7 +233,7 @@ Each split creates a `manifest.json` with the following fields:
 | `hash` | Full hash of the original file (SHA-256 by default) |
 | `algorithm` | Hash algorithm used (`sha256` or `md5`) |
 | `part_count` | Number of shard parts |
-| `part_size_mb` | Maximum part size in MB |
+| `part_size_mb` | Maximum part size in Mb |
 | `total_size` | Original file size in bytes |
 
 ### File modification handling
