@@ -18,3 +18,6 @@
 
 # EditorConfig files
 .editorconfig text eol=crlf encoding=utf-8
+
+# Utility files
+util/** -linguist-detectable
