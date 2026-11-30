@@ -48,14 +48,16 @@ context: |
   `uv run --locked python -m py_compile git-file-shard.spec`), syntax-check
   shell scripts with `bash -n`, and build the artifacts affected by the change
   (`uv sync --locked`, `uv run --locked pyinstaller git-file-shard.spec
-  --noconfirm`). Every installer expects `dist/git-file-shard.exe` (Windows)
-  or `dist/git-file-shard` (Linux, macOS), plus `README.md` and `LICENSE.txt`,
-  to exist beforehand. On Windows the architecture-specific
-  `util/build-exe-<arch>.bat` and `util/build-msi-<arch>.bat` wrappers share
-  `util/_build-windows-installer.bat`, detect the payload architecture from
-  its PE header, abort when it does not match the wrapper, and name the
-  output after it (`bin/GitFileShardPlugin.<arch>.exe`,
-  `bin/<culture>/GitFileShardPlugin.<arch>.msi`).
+  --noconfirm`). Every installer expects the bundled payload (`dist/git-file-shard.exe`
+  on Windows, staged as `bin/<arch>/git-file-shard.exe`, or
+  `dist/git-file-shard` on Linux and macOS), plus `README.md` and
+  `LICENSE.txt`, to exist beforehand. On Windows the architecture-specific
+  `util/build-installer-windows-exe-<arch>.bat` and
+  `util/build-installer-windows-msi-<arch>.bat` wrappers share
+  `util/build-installer-windows.bat`, detect the payload architecture from
+  its PE header, abort when it does not match the wrapper, and write under the
+  architecture directory (`bin/<arch>/GitFileShardPlugin.exe`,
+  `bin/<arch>/<culture>/GitFileShardPlugin.msi`).
 
   The Dev Container (`.devcontainer/`) provides Python 3.10, `uv` 0.13 and
   Git for development and for building the Linux payload with PyInstaller.
